@@ -43,6 +43,23 @@ function clearAll() {
   updateDisplay();
 }
 
+function applyPercent() {
+  const currentValue = Number(state.current);
+  let result = currentValue / 100;
+
+  // Match common calculator behavior for + and - where percent is relative to previous value.
+  if (
+    state.previous !== null &&
+    (state.operator === "add" || state.operator === "subtract")
+  ) {
+    result = (Number(state.previous) * currentValue) / 100;
+  }
+
+  state.current = formatResult(result);
+  state.justEvaluated = false;
+  updateDisplay();
+}
+
 function compute() {
   if (state.previous === null || state.operator === null) {
     return;
@@ -101,6 +118,11 @@ document.querySelector(".keys").addEventListener("click", (event) => {
 
   if (action === "equals") {
     compute();
+    return;
+  }
+
+  if (action === "percent") {
+    applyPercent();
     return;
   }
 
