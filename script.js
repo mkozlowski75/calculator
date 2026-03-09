@@ -12,6 +12,7 @@ const operatorMap = {
   subtract: (a, b) => a - b,
   multiply: (a, b) => a * b,
   divide: (a, b) => (b === 0 ? null : a / b),
+  power: (a, b) => a ** b,
 };
 
 function formatResult(value) {
